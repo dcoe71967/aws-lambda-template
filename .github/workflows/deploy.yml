@@ -1,0 +1,19 @@
+name: Deploy Lambda
+
+on:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'dev' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      - name: Deploy
+        run: |
+          echo "Deploying to environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'dev' }}"
+          echo "This is where you'd deploy your Lambda function"
